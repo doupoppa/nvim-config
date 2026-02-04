@@ -1,13 +1,26 @@
--- 基础设置（可按需增改）
-vim.g.mapleader = " "
-vim.o.termguicolors = true
-vim.o.number = true
-vim.o.relativenumber = true
-vim.o.autoindent = true
-vim.o.expandtab = true
-vim.o.shiftwidth = 4
-vim.o.tabstop = 4
-vim.o.softtabstop = 4
+-- ~/.config/nvim/init.lua
+
+-- 1. 加载全局设置 (Leader键, 文件类型修复)
+require("core.global")
+
+-- 2. 加载编辑器选项 (行号, 缩进)
+require("core.options")
+
+-- 3. 加载快捷键
+require("core.keymaps")
+
+-- 4. 加载自动命令
+require("core.autocmds")
+
+-- 5. 加载工具类
+local ok, utils = pcall(require, "utils")
+if not ok then
+    vim.notify("not load utils!", vim.log.levels.ERROR)
+end
+
+-- 打印一条消息，确认加载成功 (调试用，以后可以删掉)
+vim.notify("Neovim Config Loaded!", vim.log.levels.INFO)
+
 
 -- 引导 lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
